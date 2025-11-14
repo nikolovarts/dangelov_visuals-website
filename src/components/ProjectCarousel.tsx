@@ -1,12 +1,6 @@
 import clsx from 'clsx'
-import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import type { Project } from '../data/projects'
 
@@ -15,17 +9,6 @@ type ProjectCarouselProps = {
 }
 
 const AUTOPLAY_DELAY = 6500
-const DRAG_THRESHOLD = 45
-
-const getDesktopPreference = () => {
-  if (typeof window === 'undefined') return false
-  return window.matchMedia('(min-width: 1024px)').matches
-}
-
-const getReducedMotionPreference = () => {
-  if (typeof window === 'undefined') return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 const ProjectCard = ({
   project,
@@ -78,13 +61,7 @@ const ProjectCard = ({
 )
 
 export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
-  const [isHovered, setIsHovered] = useState(false)
-  const [is3DView, setIs3DView] = useState(getDesktopPreference)
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    getReducedMotionPreference,
-  )
   const [currentIndex, setCurrentIndex] = useState(0)
-  const pointerStartX = useRef<number | null>(null)
   const trackRef = useRef<HTMLDivElement>(null)
 
   const totalSlides = projects.length
@@ -93,74 +70,19 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
 
   const focusTrack = () => trackRef.current?.focus()
 
-  const setSafely = useCallback(
-    (next: number | ((prev: number) => number)) => {
-      setCurrentIndex((prev) => {
-        const value = typeof next === 'function' ? next(prev) : next
-        const wrapped = ((value % totalSlides) + totalSlides) % totalSlides
-        return wrapped
-      })
-    },
-    [totalSlides],
-  )
+  const goTo = (index: number) => {
+    setCurrentIndex(((index % totalSlides) + totalSlides) % totalSlides)
+  }
 
-  const handleNext = useCallback(() => {
-    setSafely((prev) => prev + 1)
-  }, [setSafely])
-
-  const handlePrev = useCallback(() => {
-    setSafely((prev) => prev - 1)
-  }, [setSafely])
+  const handleNext = () => goTo(currentIndex + 1)
+  const handlePrev = () => goTo(currentIndex - 1)
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const mqDesktop = window.matchMedia('(min-width: 1024px)')
-    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    const handleDesktopChange = (event: MediaQueryListEvent) =>
-      setIs3DView(event.matches)
-    const handleMotionChange = (event: MediaQueryListEvent) =>
-      setPrefersReducedMotion(event.matches)
-
-    mqDesktop.addEventListener('change', handleDesktopChange)
-    mqMotion.addEventListener('change', handleMotionChange)
-
-    return () => {
-      mqDesktop.removeEventListener('change', handleDesktopChange)
-      mqMotion.removeEventListener('change', handleMotionChange)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!is3DView || isHovered || prefersReducedMotion) return
-    const id = window.setInterval(() => setSafely((prev) => prev + 1), AUTOPLAY_DELAY)
+    const id = window.setInterval(() => {
+      setCurrentIndex((prev) => ((prev + 1) % totalSlides))
+    }, AUTOPLAY_DELAY)
     return () => window.clearInterval(id)
-  }, [is3DView, isHovered, prefersReducedMotion, setSafely])
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    pointerStartX.current = event.clientX
-    event.currentTarget.setPointerCapture(event.pointerId)
-  }
-
-  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    if (pointerStartX.current === null) return
-    const delta = event.clientX - pointerStartX.current
-    if (Math.abs(delta) > DRAG_THRESHOLD) {
-      if (delta > 0) {
-        handlePrev()
-      } else {
-        handleNext()
-      }
-    }
-    pointerStartX.current = null
-    event.currentTarget.releasePointerCapture?.(event.pointerId)
-  }
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (pointerStartX.current === null) return
-    event.preventDefault()
-  }
+  }, [totalSlides])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
@@ -185,7 +107,7 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
             className={`h-2 w-10 rounded-full transition ${
               isActive ? 'bg-white' : 'bg-white/30'
             }`}
-            onClick={() => setSafely(index)}
+            onClick={() => goTo(index)}
           />
         )
       })}
@@ -220,7 +142,7 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
   )
 
   const fallbackSlider = (
-    <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6">
+    <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 lg:hidden">
       {projects.map((project) => (
         <div
           key={project.id}
@@ -233,11 +155,7 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
   )
 
   const threeDCarousel = (
-    <div
-      className="relative hidden lg:block"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <div className="relative hidden lg:block">
       <div
         ref={trackRef}
         tabIndex={0}
@@ -245,12 +163,7 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
         aria-roledescription="3D carousel"
         aria-label={`Project ${currentIndex + 1} of ${totalSlides}`}
         className="relative h-[34rem] w-full outline-none"
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={() => (pointerStartX.current = null)}
         onKeyDown={handleKeyDown}
-        style={{ touchAction: 'pan-y' }}
       >
         <div className="absolute inset-0 perspective-[1600px]">
           <div
@@ -308,14 +221,13 @@ export const ProjectCarousel = ({ projects }: ProjectCarouselProps) => {
           </p>
         </div>
 
-        {is3DView ? threeDCarousel : fallbackSlider}
+        {threeDCarousel}
+        {fallbackSlider}
 
-        {!is3DView && (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            {indicators}
-            {navButtons}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          {indicators}
+          {navButtons}
+        </div>
       </div>
     </section>
   )

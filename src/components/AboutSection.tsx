@@ -1,3 +1,5 @@
+import portraitImg from '../img/IMG_4504.jpeg'
+
 export const AboutSection = () => {
   const pillars = [
     {
@@ -21,10 +23,10 @@ export const AboutSection = () => {
     <section
       id="about"
       data-section
-      className="rounded-[2.5rem] border border-white/20 bg-white/70 px-6 py-16 shadow-soft backdrop-blur dark:bg-slate-950/30 sm:px-12"
+      className="rounded-[2.5rem] border border-white/20 bg-white/80 px-6 py-16 shadow-soft backdrop-blur dark:bg-slate-950/30 sm:px-12"
     >
-      <div className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr]">
-        <div className="space-y-5">
+      <div className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr] lg:items-center">
+        <div className="space-y-8">
           <p className="text-xs uppercase tracking-[0.5em] text-slate-500 dark:text-slate-300">
             About
           </p>
@@ -36,7 +38,7 @@ export const AboutSection = () => {
             labels, and directors across Europe. My toolkit includes Arri, RED, and Super 16mm
             packages, with a penchant for handheld rhythm and practical light builds.
           </p>
-          <div className="grid gap-6 rounded-3xl border border-white/30 bg-white/70 p-6 dark:bg-slate-900/50">
+          <div className="grid gap-6 rounded-3xl border border-white/30 bg-white/70 p-6 shadow-inner dark:bg-slate-900/50">
             <p className="text-sm uppercase tracking-[0.4em] text-slate-500 dark:text-slate-300">
               Selected clients
             </p>
@@ -47,18 +49,35 @@ export const AboutSection = () => {
               <span>Quiet Craft</span>
             </div>
           </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-3xl border border-white/60 bg-white/80 p-5 shadow-soft dark:border-white/10 dark:bg-slate-950/40"
+              >
+                <h3 className="font-display text-xl text-dusk-700 dark:text-white">{pillar.title}</h3>
+                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{pillar.copy}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="grid gap-6 rounded-[2rem] bg-slate-50/70 p-6 dark:bg-slate-900/40">
-          {pillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="rounded-3xl border border-white/60 bg-white/80 p-5 shadow-soft dark:border-white/10 dark:bg-slate-950/40"
-            >
-              <h3 className="font-display text-xl text-dusk-700 dark:text-white">{pillar.title}</h3>
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{pillar.copy}</p>
-            </div>
-          ))}
+        <div className="relative overflow-hidden rounded-[2.2rem] border border-white/40 bg-slate-900/20 shadow-2xl">
+          <div className="absolute inset-0 bg-gradient-to-br from-blush-200/30 via-transparent to-dusk-500/20" />
+          <img
+            src={portraitImg}
+            alt="Danail Ivanov behind the camera"
+            className="relative h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-x-6 bottom-6 rounded-2xl bg-slate-900/75 p-5 text-white backdrop-blur-md">
+            <p className="text-xs uppercase tracking-[0.4em] text-white/60">Danail Ivanov</p>
+            <p className="font-display text-2xl">Cinematographer & color romantic</p>
+            <p className="mt-2 text-sm text-white/80">
+              Sofia • Lisbon • Vienna — bilingual sets, analog textures, modern workflows.
+            </p>
+          </div>
         </div>
       </div>
     </section>

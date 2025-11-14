@@ -1,0 +1,68 @@
+export const AboutSection = () => {
+  const pillars = [
+    {
+      title: 'Soft color science',
+      copy:
+        'Subtle pastel palettes, gentle roll-off, and curated LUT stacks to keep skin luminous across lighting scenarios.',
+    },
+    {
+      title: 'Agile setups',
+      copy:
+        'Compact rigs, wireless monitoring, and modular lighting trees make micro-crews feel expansive without losing intimacy.',
+    },
+    {
+      title: 'Narrative instincts',
+      copy:
+        'Documentary empathy meets fashion precision so each frame carries emotion, not just polish.',
+    },
+  ]
+
+  return (
+    <section
+      id="about"
+      data-section
+      className="rounded-[2.5rem] border border-white/20 bg-white/70 px-6 py-16 shadow-soft backdrop-blur dark:bg-slate-950/30 sm:px-12"
+    >
+      <div className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr]">
+        <div className="space-y-5">
+          <p className="text-xs uppercase tracking-[0.5em] text-slate-500 dark:text-slate-300">
+            About
+          </p>
+          <h2 className="font-display text-3xl text-ink dark:text-white sm:text-4xl">
+            Minimal crew, maximal atmosphere.
+          </h2>
+          <p className="text-base text-slate-600 dark:text-slate-300">
+            I’m Daniel Angelov—a Sofia-based cinematographer partnering with independent studios,
+            labels, and directors across Europe. My toolkit includes Arri, RED, and Super 16mm
+            packages, with a penchant for handheld rhythm and practical light builds.
+          </p>
+          <div className="grid gap-6 rounded-3xl border border-white/30 bg-white/70 p-6 dark:bg-slate-900/50">
+            <p className="text-sm uppercase tracking-[0.4em] text-slate-500 dark:text-slate-300">
+              Selected clients
+            </p>
+            <div className="flex flex-wrap gap-4 text-lg font-semibold text-dusk-500 dark:text-white/80">
+              <span>Muse Haus</span>
+              <span>Kino Sofia</span>
+              <span>Azure Lines</span>
+              <span>Quiet Craft</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-6 rounded-[2rem] bg-slate-50/70 p-6 dark:bg-slate-900/40">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="rounded-3xl border border-white/60 bg-white/80 p-5 shadow-soft dark:border-white/10 dark:bg-slate-950/40"
+            >
+              <h3 className="font-display text-xl text-dusk-700 dark:text-white">{pillar.title}</h3>
+              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{pillar.copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+

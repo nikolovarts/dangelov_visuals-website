@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  html,
+  body {
+    @apply min-h-screen bg-mist text-ink font-body overflow-x-hidden;
+  }
+
+  body {
+    @apply antialiased transition-colors duration-300 ease-out bg-hero-light dark:bg-hero-dark;
+  }
+
+  ::selection {
+    @apply bg-blush-200 text-ink;
+  }
+}

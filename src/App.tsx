@@ -9,6 +9,7 @@ import { AboutSection } from './components/AboutSection'
 import { PortfolioGallery } from '@/components/ui/portfolio-gallery'
 import { ServicesSection } from './components/ServicesSection'
 import { ContactSection } from './components/ContactSection'
+import { ProjectsPage } from './components/ProjectsPage'
 
 export type SectionLink = {
   id: string
@@ -26,6 +27,24 @@ const sections: SectionLink[] = [
 
 function App() {
   const [activeSection, setActiveSection] = useState(sections[0].id)
+  const [showProjectsPage, setShowProjectsPage] = useState(false)
+
+  // Handle hash-based navigation
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#projects' || window.location.hash === '#work') {
+        setShowProjectsPage(true)
+      } else {
+        setShowProjectsPage(false)
+      }
+    }
+
+    // Check initial hash
+    handleHashChange()
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout> | null = null
@@ -74,6 +93,17 @@ function App() {
     }
   }, [])
 
+  if (showProjectsPage) {
+    return (
+      <ProjectsPage
+        onClose={() => {
+          setShowProjectsPage(false)
+          window.history.pushState('', '', window.location.pathname)
+        }}
+      />
+    )
+  }
+
   return (
     <ReactLenis root>
       <div className="min-h-screen bg-transparent text-ink dark:text-white">
@@ -84,7 +114,7 @@ function App() {
         <main className="flex flex-col">
           <Hero />
           <AboutSection />
-          <PortfolioGallery />
+          <PortfolioGallery archiveButton={{ text: 'View gallery', href: '#projects' }} />
           <ServicesSection />
           <ContactSection />
           <footer className="w-full py-16 text-center text-xs uppercase tracking-[0.4em] text-slate-500 dark:text-slate-400">

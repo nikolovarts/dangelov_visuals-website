@@ -138,6 +138,12 @@ export function PortfolioGallery({
           </p>
           <a
             href={archiveButton.href}
+            onClick={(e) => {
+              if (archiveButton.href.startsWith('#')) {
+                e.preventDefault()
+                window.location.hash = archiveButton.href
+              }
+            }}
             className="group mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-blush-400 to-dusk-400 px-6 py-3 font-medium uppercase tracking-[0.2em] text-white shadow-glow transition hover:-translate-y-0.5"
           >
             <span>{archiveButton.text}</span>

@@ -187,7 +187,7 @@ const HeroContent = () => {
             <FiArrowRight className="ml-2 transition-transform group-hover:translate-x-1" />
           </a>
           <a
-            href="https://vimeo.com"
+            href="https://www.instagram.com/dangelov_ivanov/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:-translate-y-1 hover:border-white/40 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50"

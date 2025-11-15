@@ -42,15 +42,18 @@ export const ContactSection = () => {
             carries your story.
           </p>
           <div className="flex flex-col gap-4 text-sm text-slate-500 dark:text-slate-300">
-            <p className="font-semibold text-dusk-600 dark:text-white">Representation</p>
-            <p>Quiet Craft Studios — production & bid support</p>
-            <a
-              href="mailto:production@quietcraft.studio"
-              className="inline-flex items-center gap-2 text-blush-500 underline decoration-dotted underline-offset-4"
-            >
-              production@quietcraft.studio
-              <FiArrowUpRight />
-            </a>
+            <p>
+              Contact me personally if you are interested in learning more about me at Instagram{' '}
+              <a
+                href="https://instagram.com/dangelov.ivanov"
+                className="inline-flex items-center gap-2 text-blush-500 underline decoration-dotted underline-offset-4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @dangelov.ivanov
+                <FiArrowUpRight />
+              </a>
+            </p>
           </div>
         </div>
 

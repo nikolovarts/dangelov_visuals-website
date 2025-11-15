@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
 import clsx from 'clsx'
-import type { SectionLink } from './SidebarNav'
+import type { SectionLink } from '../App'
 import { ThemeToggle } from './ThemeToggle'
 
 type TopNavProps = {

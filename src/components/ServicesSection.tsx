@@ -1,6 +1,11 @@
+import { motion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
 import { FiCamera, FiFilm, FiMusic, FiVideo, FiHeart, FiBriefcase } from 'react-icons/fi'
 
 export const ServicesSection = () => {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, amount: 0.1 })
   const services = [
     {
       icon: FiFilm,
@@ -56,9 +61,20 @@ export const ServicesSection = () => {
     <section
       id="services"
       data-section
-      className="rounded-[2.5rem] border border-white/20 bg-white/80 px-6 py-16 shadow-soft backdrop-blur dark:bg-slate-950/30 sm:px-12"
+      ref={ref}
+      className="relative w-full overflow-hidden py-24 sm:py-32"
     >
-      <div className="space-y-12">
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-blush-50/30 to-white dark:from-[#0c1018] dark:via-dusk-900/20 dark:to-[#0c1018]" />
+      
+      {/* Content Container */}
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="space-y-12"
+        >
         <div className="space-y-4">
           <p className="text-xs uppercase tracking-[0.5em] text-slate-500 dark:text-slate-300">
             Services
@@ -134,6 +150,7 @@ export const ServicesSection = () => {
             Get in touch
           </a>
         </div>
+        </motion.div>
       </div>
     </section>
   )

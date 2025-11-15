@@ -1,5 +1,6 @@
 "use client"
 
+import { SmoothScrollHero } from "@/components/ui/modern-hero";
 import { Button } from "@/components/ui/button"
 import {
   Collapsible,
@@ -107,3 +108,9 @@ export default function Sidenavbar() {
     </div>
   )
 }
+
+const DemoOne = () => {
+  return <SmoothScrollHero />;
+};
+
+export { DemoOne };

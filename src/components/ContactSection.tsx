@@ -1,6 +1,11 @@
+import { motion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
 import { FiArrowUpRight, FiInstagram, FiMail, FiPhone } from 'react-icons/fi'
 
 export const ContactSection = () => {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, amount: 0.2 })
   const contacts = [
     {
       icon: FiMail,
@@ -26,9 +31,20 @@ export const ContactSection = () => {
     <section
       id="contact"
       data-section
-      className="rounded-[2.5rem] border border-white/20 bg-white/80 px-6 py-16 shadow-soft backdrop-blur-sm dark:bg-slate-950/40 sm:px-12"
+      ref={ref}
+      className="relative w-full overflow-hidden py-24 sm:py-32"
     >
-      <div className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr]">
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-dusk-50/20 to-white dark:from-[#0c1018] dark:via-slate-950/30 dark:to-[#0c1018]" />
+      
+      {/* Content Container */}
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr]"
+        >
         <div className="space-y-6">
           <p className="text-xs uppercase tracking-[0.5em] text-slate-500 dark:text-slate-300">
             Booking
@@ -76,6 +92,7 @@ export const ContactSection = () => {
             </a>
           ))}
         </div>
+        </motion.div>
       </div>
     </section>
   )

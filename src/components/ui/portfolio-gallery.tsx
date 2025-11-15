@@ -117,13 +117,17 @@ export function PortfolioGallery({
   return (
     <section
       aria-label={title}
-      className={`relative min-h-screen px-4 py-20 ${className}`}
+      className={`relative w-full overflow-hidden py-24 sm:py-32 ${className}`}
       id="projects"
       data-section
     >
-      <div className="mx-auto max-w-6xl rounded-[2.5rem] border border-white/20 bg-white/80 shadow-soft backdrop-blur dark:bg-slate-950/40">
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-mist/30 to-white dark:from-[#0c1018] dark:via-slate-950/40 dark:to-[#0c1018]" />
+      
+      {/* Content Container */}
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Header Section */}
-        <div className="relative z-10 px-8 pt-16 pb-10 text-center">
+        <div className="relative z-10 pb-10 text-center">
           <p className="text-xs uppercase tracking-[0.5em] text-slate-500 dark:text-slate-300">Portfolio</p>
           <h2 className="mt-4 text-balance text-4xl font-display text-ink dark:text-white md:text-5xl">
             {title}

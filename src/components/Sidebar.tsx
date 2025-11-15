@@ -31,14 +31,22 @@ export const Sidebar = ({ sections, activeSection }: SidebarProps) => {
       const windowHeight = window.innerHeight
       const documentHeight = document.documentElement.scrollHeight
       const scrollTop = window.scrollY
-      const progress = (scrollTop / (documentHeight - windowHeight)) * 100
+      
+      // Calculate progress, ensuring it works even when documentHeight equals windowHeight
+      const maxScroll = Math.max(documentHeight - windowHeight, 1)
+      const progress = (scrollTop / maxScroll) * 100
       setScrollProgress(Math.min(100, Math.max(0, progress)))
     }
 
-    window.addEventListener('scroll', handleScroll)
+    // Use both scroll and wheel events for better tracking
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('wheel', handleScroll, { passive: true })
     handleScroll() // Initial calculation
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('wheel', handleScroll)
+    }
   }, [])
 
   const activeIndex = sections.findIndex(section => section.id === activeSection)
@@ -49,10 +57,10 @@ export const Sidebar = ({ sections, activeSection }: SidebarProps) => {
         {/* Scroll Progress Indicator */}
         <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-dusk-200/20 to-transparent dark:via-dusk-700/30">
           <div 
-            className="absolute left-0 top-0 w-full bg-gradient-to-b from-blush-400 via-dusk-400 to-blush-400 transition-all duration-300 ease-out origin-top"
+            className="absolute left-0 top-0 w-full bg-gradient-to-b from-blush-400 via-dusk-400 to-blush-400 transition-all duration-200 ease-out origin-top"
             style={{ 
               height: `${scrollProgress}%`,
-              opacity: scrollProgress > 0 ? 1 : 0
+              opacity: scrollProgress > 0.1 ? 1 : 0.3
             }}
           />
         </div>
@@ -71,16 +79,23 @@ export const Sidebar = ({ sections, activeSection }: SidebarProps) => {
           <div className="flex flex-col gap-1.5 relative">
             {/* Active Indicator Background */}
             <div 
-              className="absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-xl bg-gradient-to-br from-blush-400/20 via-dusk-400/20 to-blush-400/20 dark:from-blush-500/10 dark:via-dusk-500/10 dark:to-blush-500/10 border border-blush-300/30 dark:border-blush-500/20 transition-all duration-500 ease-out"
+              className={clsx(
+                "absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-xl border",
+                activeSection === 'hero'
+                  ? "bg-gradient-to-br from-white/30 via-white/20 to-white/30 dark:from-white/20 dark:via-white/10 dark:to-white/20 border-white/40 dark:border-white/30"
+                  : "bg-gradient-to-br from-blush-400/20 via-dusk-400/20 to-blush-400/20 dark:from-blush-500/10 dark:via-dusk-500/10 dark:to-blush-500/10 border-blush-300/30 dark:border-blush-500/20"
+              )}
               style={{
                 transform: `translateX(-50%) translateY(${activeIndex * 54}px)`,
-                opacity: activeIndex >= 0 ? 1 : 0
+                opacity: activeIndex >= 0 ? 1 : 0,
+                transition: 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out'
               }}
             />
 
             {sections.map(({ id, label, icon: Icon }, index) => {
               const isActive = activeSection === id
               const isHovered = hoveredSection === id
+              const isHero = id === 'hero'
 
               return (
                 <button
@@ -91,27 +106,44 @@ export const Sidebar = ({ sections, activeSection }: SidebarProps) => {
                   aria-label={`Navigate to ${label} section`}
                   aria-current={isActive ? 'page' : undefined}
                   className={clsx(
-                    'relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-300 group',
+                    'relative flex items-center justify-center w-12 h-12 rounded-xl transition-colors duration-300 group',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
                     isActive
-                      ? 'text-blush-500 dark:text-blush-300 scale-110'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-dusk-600 dark:hover:text-dusk-300 hover:scale-105'
+                      ? isHero
+                        ? 'text-white dark:text-white'
+                        : 'text-blush-500 dark:text-blush-300'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-dusk-600 dark:hover:text-dusk-300'
                   )}
+                  style={{
+                    transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                    transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease'
+                  }}
                 >
+                  {/* Hero Section Special Highlight */}
+                  {isHero && isActive && (
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/40 via-white/30 to-white/40 dark:from-white/30 dark:via-white/20 dark:to-white/30 blur-md" />
+                  )}
+
                   {/* Icon */}
                   <Icon className={clsx(
                     'relative z-10 text-xl transition-all duration-300',
-                    isActive && 'drop-shadow-sm'
+                    isActive && 'drop-shadow-sm',
+                    isHero && isActive && 'drop-shadow-lg text-white dark:text-white'
                   )} />
 
                   {/* Active Glow Effect */}
                   {isActive && (
-                    <div className="absolute inset-0 rounded-xl bg-blush-400/10 dark:bg-blush-500/10 blur-sm animate-pulse" />
+                    <div className={clsx(
+                      'absolute inset-0 rounded-xl blur-sm',
+                      isHero
+                        ? 'bg-white/30 dark:bg-white/20 animate-pulse'
+                        : 'bg-blush-400/10 dark:bg-blush-500/10 animate-pulse'
+                    )} />
                   )}
 
                   {/* Hover Tooltip */}
                   <div className={clsx(
-                    'absolute left-full ml-4 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium whitespace-nowrap shadow-lg border border-slate-700/50 transition-all duration-200 pointer-events-none',
+                    'absolute left-full ml-4 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium whitespace-nowrap shadow-lg border border-slate-700/50 transition-all duration-200 pointer-events-none z-50',
                     'before:absolute before:right-full before:top-1/2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-r-slate-900 dark:before:border-r-slate-800',
                     isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
                   )}>
@@ -120,7 +152,12 @@ export const Sidebar = ({ sections, activeSection }: SidebarProps) => {
 
                   {/* Active Dot Indicator */}
                   {isActive && (
-                    <div className="absolute -right-1 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-blush-400 dark:bg-blush-300 shadow-sm shadow-blush-400/50 animate-pulse" />
+                    <div className={clsx(
+                      'absolute -right-1 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full shadow-sm animate-pulse',
+                      isHero
+                        ? 'bg-white shadow-white/70'
+                        : 'bg-blush-400 dark:bg-blush-300 shadow-blush-400/50'
+                    )} />
                   )}
                 </button>
               )
